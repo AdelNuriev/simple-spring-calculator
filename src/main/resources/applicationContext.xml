@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans.xsd
+           http://www.springframework.org/schema/context
+           http://www.springframework.org/schema/context/spring-context.xsd">
+
+
+    <bean id="parser" class="ru.itis.app.service.CalculatorParser"/>
+    <bean id="evaluator" class="ru.itis.app.service.CalculatorEvaluator"/>
+    <bean id="simplifier" class="ru.itis.app.service.CalculatorSimplifier">
+        <constructor-arg ref="evaluator"/>
+    </bean>
+    <bean id="calculator" class="ru.itis.app.service.SimpleCalculator">
+        <constructor-arg ref="parser"/>
+        <constructor-arg ref="simplifier"/>
+        <constructor-arg ref="evaluator"/>
+    </bean>
+
+</beans>
